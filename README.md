@@ -2,6 +2,7 @@
 
 An unoffical Python MCP (`mcp` v2.x `MCPServer` over `stdio`) wrapper for the SimScale REST API v0 (`https://api.simscale.com/v0`), using SI units. This code was developed using the offical SimScale SDK documentation as a reference point.
 
+[![CI](https://github.com/HighMars1/simscale-mcp-server/actions/workflows/ci.yml/badge.svg)](https://github.com/HighMars1/simscale-mcp-server/actions/workflows/ci.yml)
 [![M8ven Score](https://m8ven.ai/badge/mcp/highmars1-simscale-mcp-server-1qfcoi?v=3e8168c366bb5640177cbac31b8d017a)](https://m8ven.ai/mcp/highmars1-simscale-mcp-server-1qfcoi?s=readme)
 
 ## Requirements
