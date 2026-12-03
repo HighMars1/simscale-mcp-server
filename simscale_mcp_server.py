@@ -427,6 +427,13 @@ DESTRUCTIVE_OR_COMPUTE_ANNOTATIONS = ToolAnnotations(
     open_world_hint=True,
 )
 
+DESTRUCTIVE_WRITE_ANNOTATIONS = ToolAnnotations(
+    read_only_hint=False,
+    destructive_hint=True,
+    idempotent_hint=False,
+    open_world_hint=True,
+)
+
 
 # --- READ TOOLS ---
 
@@ -851,7 +858,7 @@ def _stream_response_to_file(response: requests.Response, dest: Path) -> str:
     )
 
 
-@mcp.tool(annotations=WRITE_ANNOTATIONS)
+@mcp.tool(annotations=DESTRUCTIVE_WRITE_ANNOTATIONS)
 def download_simulation_result(download_url: str, output_path: str, overwrite: bool = False) -> str:
     """Stream-download a simulation result file from `result['download']['url']` into SIMSCALE_DOWNLOAD_DIR (default: CWD)."""
     parsed = urlparse(download_url.strip())

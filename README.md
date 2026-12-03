@@ -138,7 +138,22 @@ Add the following entry to your MCP client's configuration file (for example in 
 | `get_simulation_run_results(project_id, simulation_id, run_id, result_type, category, quantity, name, direction, limit, page)` | Read | List available result artifacts (`SOLUTION_FIELD`, `CONVERGENCE_PLOT`, `PLOT`, `TABLE`) and `download.url` links. |
 | `create_result_export(project_id, result_id, export_format)` | Write | Request an asynchronous format conversion/export for a `resultId`. |
 | `get_result_export(project_id, export_id)` | Read | Poll status and download URL of an export job. |
-| `download_simulation_result(download_url, output_path, overwrite)` | Write | Stream-download a result artifact into `SIMSCALE_DOWNLOAD_DIR` with atomic temp-file writes and cross-host `X-API-KEY` redirect stripping. |
+| `download_simulation_result(download_url, output_path, overwrite)` | Write (Destructive) | Stream-download a result artifact into `SIMSCALE_DOWNLOAD_DIR` with atomic temp-file writes and cross-host `X-API-KEY` redirect stripping. |
+
+## Running Tests
+
+The unit test suite mocks all SimScale HTTP requests and requires no live SimScale account or API credits:
+
+```powershell
+.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.venv\Scripts\python.exe -m pytest -v
+```
+
+Or using Python's built-in test runner without installing `pytest`:
+
+```powershell
+.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
 
 ---
 
