@@ -158,6 +158,14 @@ Or using Python's built-in test runner without installing `pytest`:
 
 ---
 
+## Privacy & Data Handling
+
+- **Local execution only:** This server runs locally on your machine over `stdio`. It collects no telemetry, analytics, or personal data, and sends no data to the repository author.
+- **SimScale API communication:** Your `SIMSCALE_API_KEY`, uploaded CAD/table files, simulation specs, and downloaded results are transmitted directly between your machine and your configured `SIMSCALE_API_URL` (default `https://api.simscale.com`) plus SimScale's pre-signed cloud storage URLs (with `X-API-KEY` stripped on cross-host redirects), subject to SimScale's own privacy policy and terms.
+- **Local file access:** `upload_geometry` and `import_table` read only the local file path you provide; `download_simulation_result` writes only inside `SIMSCALE_DOWNLOAD_DIR` (default: current working directory) and requires `overwrite=True` to replace existing files.
+
+---
+
 ## Notes & Disclosure
 
 If you open an API-created or API-updated simulation in the SimScale web Workbench and see:
